@@ -1,0 +1,23 @@
+apiVersion: v2
+name: kometa
+description: Kometa (Plex metadata and collections automation) via bjw-s app-template.
+type: application
+version: 1.0.0
+appVersion: "v1"
+kubeVersion: ">=1.22.0-0"
+keywords:
+  - kometa
+  - plex-meta-manager
+  - plex
+  - collections
+  - metadata
+sources:
+  - https://github.com/Kometa-Team/Kometa
+dependencies:
+  - name: app-template
+    alias: kometa
+    version: "4.6.2"
+    repository: https://bjw-s-labs.github.io/helm-charts
+  - name: onepassworditem
+    version: "1.1.1"
+    repository: https://expectedbehaviors.github.io/OnePasswordItem-helm

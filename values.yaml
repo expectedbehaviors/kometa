@@ -1,0 +1,70 @@
+# Baseline Kometa values. Override config Secret and Plex settings in your deployment values.
+
+kometa:
+  controllers:
+    main:
+      enabled: true
+      type: deployment
+      containers:
+        main:
+          image:
+            repository: ghcr.io/kometa-team/kometa
+            tag: latest
+            pullPolicy: IfNotPresent
+          env:
+            TZ: UTC
+            KOMETA_CONFIG: /config/config.yml
+          probes:
+            startup:
+              enabled: true
+              custom: true
+              spec:
+                exec:
+                  command: ["stat", "/config/config.yml"]
+                initialDelaySeconds: 5
+                periodSeconds: 5
+                timeoutSeconds: 2
+                failureThreshold: 30
+            liveness:
+              enabled: true
+              custom: true
+              spec:
+                exec:
+                  command: ["stat", "/config/config.yml"]
+                periodSeconds: 30
+                timeoutSeconds: 2
+                failureThreshold: 3
+            readiness:
+              enabled: true
+              custom: true
+              spec:
+                exec:
+                  command: ["stat", "/config/config.yml"]
+                periodSeconds: 15
+                timeoutSeconds: 2
+                failureThreshold: 3
+          resources:
+            requests:
+              cpu: 200m
+              memory: 512Mi
+  service:
+    main:
+      enabled: false
+  persistence:
+    config:
+      enabled: true
+      type: secret
+      name: kometa-config
+      globalMounts:
+        - path: /config
+  defaultPodOptions:
+    securityContext:
+      runAsUser: 1000
+      runAsGroup: 1000
+      fsGroup: 1000
+      fsGroupChangePolicy: OnRootMismatch
+
+onepassworditem:
+  enabled: true
+  defaultVault: ""
+  items: []
